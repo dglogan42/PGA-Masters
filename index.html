@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masters PGA Tour — Birdie Watch & Meme Green</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="bird-layer" class="bird-layer" aria-hidden="true"></div>
+  <div id="meme-overlay" class="meme-overlay" hidden>
+    <div class="meme-overlay__backdrop"></div>
+    <div class="meme-overlay__content" id="meme-content">
+      <span class="meme-overlay__emoji" id="meme-emoji"></span>
+      <p class="meme-overlay__shout" id="meme-shout"></p>
+      <span class="meme-overlay__source" id="meme-source"></span>
+    </div>
+  </div>
+
+  <div class="azalea-strip" aria-hidden="true">
+    <span>🌸</span><span>⛳</span><span>🌸</span><span>🐦</span><span>🌸</span><span>⛳</span><span>🌸</span>
+  </div>
+
+  <header class="header">
+    <div class="header__brand">
+      <div class="header__logo">
+        <span class="header__green-dot"></span>
+        <div>
+          <h1>Masters PGA Tour</h1>
+          <p class="header__tagline">Birdie Watch · Meme Green · Promo Fairway</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="header__flair" id="header-flair">
+      <span class="header__flair-emoji">🦈</span>
+      <p class="header__flair-quote" id="flair-quote"></p>
+      <span class="header__flair-source" id="flair-source"></span>
+    </div>
+
+    <div class="header__meta">
+      <span class="header__edition">90th Masters · 2026</span>
+      <span class="header__dates">Apr 9–12 · Augusta National</span>
+      <span class="header__round" id="round-label">Round 3 · Moving Day</span>
+    </div>
+
+    <div class="header__birdie-meter">
+      <div class="birdie-meter">
+        <div class="birdie-meter__fill" id="birdie-meter-fill"></div>
+      </div>
+      <span class="birdie-meter__label" id="birdie-meter-label">0 birdies today</span>
+    </div>
+  </header>
+
+  <div class="promo-ticker" id="promo-ticker">
+    <div class="promo-ticker__track" id="promo-track"></div>
+  </div>
+
+  <main class="main">
+    <section class="course-section">
+      <div class="course-map" id="course-map">
+        <svg viewBox="0 0 800 520" class="course-svg" aria-label="Augusta National course map">
+          <defs>
+            <linearGradient id="fairway" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1a5c2e" />
+              <stop offset="100%" stop-color="#0d3d1c" />
+            </linearGradient>
+            <linearGradient id="green" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#2d8f4e" />
+              <stop offset="100%" stop-color="#1e6b38" />
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="3" result="blur" />
+              <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
+            </filter>
+          </defs>
+          <rect width="800" height="520" fill="#0a1f12" rx="12" />
+          <text x="400" y="36" text-anchor="middle" fill="#c9e4a5" font-size="18" font-family="Playfair Display, serif" font-weight="700">Augusta National Golf Club</text>
+          <g id="holes-svg"></g>
+          <circle id="active-hole-pin" cx="400" cy="260" r="8" fill="#ffd700" filter="url(#glow)" opacity="0" />
+        </svg>
+        <div class="course-map__hole-info" id="hole-info">
+          <span class="course-map__hole-num" id="hole-num">Hole 12</span>
+          <span class="course-map__hole-name" id="hole-name">Golden Bell</span>
+          <span class="course-map__hole-par" id="hole-par">Par 3 · 155 yds</span>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button type="button" class="btn btn--primary" id="btn-sim-birdie">
+          <span>🐦</span> Simulate Birdie
+        </button>
+        <button type="button" class="btn btn--secondary" id="btn-bird-storm">
+          <span>🌪️</span> Bird Storm
+        </button>
+        <button type="button" class="btn btn--meme" id="btn-random-meme">
+          <span>🐯</span> Drop a Meme
+        </button>
+        <button type="button" class="btn btn--ghost" id="btn-auto-play">
+          <span>▶</span> Auto Birdie Feed
+        </button>
+        <div class="action-bar__count">
+          <span class="action-bar__birds" id="total-birds">0</span>
+          <span class="action-bar__birds-label">birds in flight</span>
+        </div>
+      </div>
+
+      <div class="mishap-bar">
+        <span class="mishap-bar__label">Hazard memes</span>
+        <button type="button" class="btn btn--rough" id="btn-hit-rough">
+          <span>🌿</span> Hit the Rough!
+        </button>
+        <button type="button" class="btn btn--bunker" id="btn-stuck-bunker">
+          <span>🏖️</span> Stuck in the Bunker!
+        </button>
+        <button type="button" class="btn btn--pond" id="btn-dunk-pond">
+          <span>💦</span> Took a Dunk in the Pond!
+        </button>
+        <button type="button" class="btn btn--fumble" id="btn-fumbled-birdie">
+          <span>😬</span> Fumbled the Birdie!
+        </button>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <article class="green-jacket-card">
+        <div class="green-jacket-card__stripe"></div>
+        <div class="green-jacket-card__content">
+          <span class="green-jacket-card__badge">Leader · Green Jacket</span>
+          <div class="green-jacket-card__player" id="leader-card"></div>
+          <div class="green-jacket-card__stats" id="leader-stats"></div>
+        </div>
+      </article>
+
+      <section class="promo-panel">
+        <h2 class="panel-title">Partner Fairway</h2>
+        <div class="promo-cards" id="promo-cards"></div>
+      </section>
+
+      <section class="meme-rail">
+        <h2 class="panel-title">Meme Green Room</h2>
+        <div class="meme-chips" id="meme-chips"></div>
+      </section>
+
+      <section class="birdie-feed">
+        <h2 class="panel-title">Championship Shot Feed</h2>
+        <ul class="birdie-feed__list" id="birdie-feed"></ul>
+      </section>
+
+      <section class="leaderboard">
+        <h2 class="panel-title">Leaderboard</h2>
+        <table class="lb-table">
+          <thead>
+            <tr>
+              <th>Pos</th>
+              <th>Player</th>
+              <th>Score</th>
+              <th>Thru</th>
+              <th>🐦</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body"></tbody>
+        </table>
+      </section>
+
+      <section class="scorecard">
+        <h2 class="panel-title">Live Scorecard — <span id="scorecard-player">Tiger Woods</span></h2>
+        <div class="scorecard__grid" id="scorecard-grid"></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <p id="footer-status">Amen Corner is buzzing. Tap Simulate Birdie to release the flock.</p>
+    <p class="footer__flair" id="footer-flair"></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
