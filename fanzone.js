@@ -320,7 +320,17 @@ const FanZone = (() => {
     setActiveHole(hole.num);
     if (birdieMeterFill) birdieMeterFill.style.width = `${Math.min(100, (state.birdieCount / 30) * 100)}%`;
     if (birdieMeterLabel) birdieMeterLabel.textContent = `${state.birdieCount} birdie${state.birdieCount !== 1 ? 's' : ''} today`;
-    if (footerStatus) footerStatus.textContent = `${player.name} birdies hole ${hole.num} (${hole.name}) — ${BIRD_SOUNDS[Math.floor(Math.random() * BIRD_SOUNDS.length)]}`;
+    const feedText = `${player.name} birdies hole ${hole.num} (${hole.name}) — ${BIRD_SOUNDS[Math.floor(Math.random() * BIRD_SOUNDS.length)]}`;
+    if (footerStatus) footerStatus.textContent = feedText;
+    if (window.ClipStudio && birdieFeed) {
+      const li = document.createElement('li');
+      li.className = 'birdie-feed__item birdie-feed__item--new birdie-feed__item--birdie';
+      const time = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+      li.innerHTML = `<span class="birdie-feed__time">${time}</span><span class="birdie-feed__player">${player.flag} ${player.name}</span><span class="birdie-feed__detail">${feedText}</span>`;
+      ClipStudio.attachButton(li, pgaClipLine(feedText, player.name));
+      birdieFeed.prepend(li);
+      while (birdieFeed.children.length > 12) birdieFeed.lastChild.remove();
+    }
     sortLeaderboard();
   }
 

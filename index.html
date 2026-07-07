@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="clip-studio/clip-studio.css" />
 </head>
 <body>
   <div id="bird-layer" class="bird-layer" aria-hidden="true"></div>
@@ -213,6 +214,11 @@
             <h2 class="panel-title">Championship Shot Feed</h2>
             <ul class="birdie-feed__list" id="fz-birdie-feed"></ul>
           </section>
+
+          <section class="clip-studio-panel">
+            <h2 class="panel-title">✂️ Clip &amp; Share</h2>
+            <div id="clip-library" class="clip-library"></div>
+          </section>
         </aside>
       </div>
 
@@ -226,6 +232,8 @@
     <p>PGA Tour Tracker · Live data via ESPN · Unofficial fan project</p>
   </footer>
 
+  <script src="clip-studio/clip-studio.js"></script>
+  <script src="clip-init.js"></script>
   <script src="data.js"></script>
   <script src="api.js"></script>
   <script src="fanzone.js"></script>
