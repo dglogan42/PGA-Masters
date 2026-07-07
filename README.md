@@ -1,79 +1,96 @@
-# Masters PGA Tour · Birdie Watch & Meme Green
+# PGA Tour Tracker 2026
 
-An interactive fan experience for the **Masters Tournament** at Augusta National — live-style leaderboard, sponsor promos, golfer memes, and a flock of birds that takes flight every time someone cards a birdie.
+A full-season PGA Tour tracker with live leaderboards, schedule, FedEx Cup standings, OWGR rankings, player directory, and the original Masters Fan Zone experience.
 
-![Masters 2026](https://img.shields.io/badge/Masters-2026-006747?style=flat-square)
+![PGA Tour 2026](https://img.shields.io/badge/Season-2026-006747?style=flat-square)
 ![Vanilla JS](https://img.shields.io/badge/Stack-HTML%20%2B%20CSS%20%2B%20JS-f7df1e?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
+## Overview
+
+This project started as a Masters Tournament fan experience (birdie animations, memes, Augusta course map) and has been expanded into a **complete 2026 PGA Tour tracker**. It covers the full FedEx Cup season — 48 events, live leaderboards, standings, and player stats — while keeping the original Fan Zone intact.
+
 ## Features
 
-- **Birdie flock animations** — birds fly across the screen on every birdie; tap them to pop into feathers
-- **Bird Storm** — unleash waves of birds across the championship
-- **Hazard & choke memes** — Hit the Rough!, Stuck in the Bunker!, Took a Dunk in the Pond!, Fumbled the Birdie!
-- **Golfer meme room** — Tiger Woods, Lydia Ko, Greg Norman, Rory McIlroy, Scottie Scheffler, and Augusta lore
-- **Promo tie-ins** — scrolling sponsor ticker and claimable partner cards (Rolex, IBM, Delta, Titleist, and more)
-- **Augusta course map** — interactive SVG of all 18 holes; click Hole 12 for Amen Corner
-- **Leaderboard & green jacket card** — simulated moving-day standings with birdie counts
-- **Championship shot feed** — birdies, rough, bunkers, pond dunks, and fumbles logged in real time
-- **Live scorecard** — click birdie, par, or bogey cells to trigger matching effects
+### Tour Tracker
+- **Dashboard** — current tournament, live leaderboard preview, recent results, FedEx & OWGR top 5
+- **Live Leaderboard** — full field with round-by-round scores and hole-by-hole scorecards
+- **Schedule** — all 48 PGA Tour events with majors, signature events, winners, and status filters
+- **Standings** — FedEx Cup points and Official World Golf Ranking (OWGR)
+- **Players** — searchable directory with season wins, points, and rankings
+- **Auto-refresh** — live data syncs every 2 minutes
+
+### Masters Fan Zone
+- Birdie flock animations, hazard memes, and interactive Augusta course map
+- Simulated leaderboard, live scorecard, and championship shot feed
+- Bird Storm, auto birdie feed, and full-screen meme overlays
 
 ## Quick Start
 
-No build step or dependencies required.
+No build step, npm, or API keys required.
 
 ```bash
-cd masters-pga
+git clone https://github.com/dglogan42/PGA-Masters.git
+cd PGA-Masters
 python3 -m http.server 8765
 ```
 
 Open [http://localhost:8765](http://localhost:8765).
 
-You can also open `index.html` directly in a browser.
+You can also open `index.html` directly in a browser, but live ESPN data works best when served over HTTP.
 
-## Usage
+## Views
 
-| Action | What happens |
-|--------|--------------|
-| **Simulate Birdie** | Random player birdies a hole; birds fly; meme burst; feed update |
-| **Bird Storm** | Mass bird release across the screen |
-| **Hit the Rough!** | Rough particles, hazard meme, +1 on the leaderboard |
-| **Stuck in the Bunker!** | Sand explosion + screen shake |
-| **Took a Dunk in the Pond!** | Water splash at Amen Corner (Hole 12) |
-| **Fumbled the Birdie!** | Lip-out effect; birds flee the green |
-| **Drop a Meme** | Random full-screen meme burst |
-| **Auto Birdie Feed** | Auto-mixes birdies, fumbles, and hazards |
-| **Meme chips** (sidebar) | Fire any meme and its linked effect |
-| **Promo Claim** | Unlock a sponsor meme + bonus birds |
-| **Scorecard cells** | Birdie → flock · Par → fumble · Bogey → hazard |
-| **Course map holes** | Select a hole; Hole 12 triggers Amen Corner |
+| View | What you get |
+|------|--------------|
+| **Dashboard** | Live tournament hero, top 10 preview, recent winners |
+| **Leaderboard** | Full field — click any player for hole-by-hole scorecard |
+| **Schedule** | Filter by majors, signature events, completed, or upcoming |
+| **Standings** | Toggle FedEx Cup vs OWGR rankings |
+| **Players** | Search and browse 100+ tracked players |
+| **Fan Zone** | Original birdie/meme Masters experience at Augusta National |
 
 ## Project Structure
 
 ```
-masters-pga/
-├── index.html   # App shell and layout
-├── style.css    # Augusta theme, animations, responsive layout
-├── app.js       # Data, simulations, birds, memes, promos
+PGA-Masters/
+├── index.html    # App shell, navigation, all views
+├── style.css     # Augusta theme + tracker UI
+├── data.js       # 2026 schedule, FedEx Cup, OWGR seed data
+├── api.js        # ESPN live data client
+├── tracker.js    # Main tracker application
+├── fanzone.js    # Masters Fan Zone experience
 ├── README.md
 └── LICENSE
 ```
 
-## Data
+## Data Sources
 
-Bundled seed data for a fictional **90th Masters (2026)** at Augusta National:
+| Data | Source |
+|------|--------|
+| Live leaderboards & scorecards | [ESPN public API](https://site.api.espn.com/apis/site/v2/sports/golf/pga/scoreboard) |
+| Season schedule & FedEx standings | Seeded from ESPN tournament results |
+| Fan Zone simulations | Bundled Augusta National seed data |
 
-- 18 named holes with par, yardage, and map coordinates
-- 8-player leaderboard (Tiger Woods, Lydia Ko, Scottie Scheffler, Greg Norman, and others)
-- 20+ memes and 8 sponsor promos
-
-Scores and events are simulated in the browser — no live API is connected. Edit the `PLAYERS`, `HOLES`, `MEMES`, and `PROMOS` arrays in `app.js` to customize.
+Live data is fetched client-side from ESPN. Schedule and FedEx Cup standings are pre-computed from completed 2026 tournaments and refresh on page load.
 
 ## Tech Stack
 
-- Plain HTML, CSS, and JavaScript (no framework, no npm)
-- Google Fonts — Playfair Display, DM Sans, Cormorant Garamond
+- Plain HTML, CSS, and JavaScript — no framework, no npm
+- [Google Fonts](https://fonts.google.com/) — Playfair Display, DM Sans, Cormorant Garamond
+- ESPN API for live PGA Tour leaderboards and scorecards
 - SVG course map with CSS-driven bird and particle animations
+
+## Development
+
+To customize seed data, edit the `PGA_DATA` object in `data.js`:
+
+- `tournaments` — season schedule, winners, major/signature flags
+- `fedexStandings` — FedEx Cup points table
+- `owgr` — world ranking list
+- `players` — player directory entries
+
+Live API calls are handled in `api.js` with a 60-second client-side cache. Auto-refresh interval is set in `tracker.js` (default: 2 minutes).
 
 ## License
 
@@ -81,6 +98,6 @@ MIT — see [LICENSE](LICENSE).
 
 ## Acknowledgements
 
-- The Masters Tournament and Augusta National Golf Club are trademarks of their respective owners; this is an unofficial fan project
-- Golfer names used for parody, meme, and fan-tribute purposes
-- Not affiliated with the PGA Tour, Augusta National, or any official sponsor
+- The Masters Tournament and Augusta National Golf Club are trademarks of their respective owners
+- Unofficial fan project — not affiliated with the PGA Tour, Augusta National, or ESPN
+- Golfer names used for parody, meme, and fan-tribute purposes in Fan Zone mode
